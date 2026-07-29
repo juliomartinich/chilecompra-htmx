@@ -1,0 +1,36 @@
+{{define "results.html"}}
+  {{if .Error}}
+    <div class="alert error">{{.Error}}</div>
+  {{else}}
+    <div class="results-header">
+      <div>
+        <h2>Resultados</h2>
+        <p>{{.QuerySummary}}</p>
+      </div>
+      <strong>{{.Count}} encontrada(s)</strong>
+    </div>
+
+    {{if .Results}}
+      <div class="cards">
+        {{range .Results}}
+          <article class="card">
+            <div class="card-topline">
+              <span class="code">{{.CodigoExterno}}</span>
+              <span class="status">{{if .Estado}}{{.Estado}}{{else}}Estado {{.CodigoEstado}}{{end}}</span>
+            </div>
+            <h3>{{.Nombre}}</h3>
+            {{if .Descripcion}}<p class="description">{{.Descripcion}}</p>{{end}}
+            <dl>
+              <div><dt>Organismo</dt><dd>{{if .Comprador.NombreOrganismo}}{{.Comprador.NombreOrganismo}}{{else}}—{{end}}</dd></div>
+              <div><dt>Unidad</dt><dd>{{if .Comprador.NombreUnidad}}{{.Comprador.NombreUnidad}}{{else}}—{{end}}</dd></div>
+              <div><dt>Cierre</dt><dd>{{date .FechaCierre}}</dd></div>
+              {{if gt .MontoEstimado 0.0}}<div><dt>Monto estimado</dt><dd>{{money .MontoEstimado}} {{.Moneda}}</dd></div>{{end}}
+            </dl>
+          </article>
+        {{end}}
+      </div>
+    {{else}}
+      <div class="empty-state">La API no devolvió licitaciones para esos criterios.</div>
+    {{end}}
+  {{end}}
+{{end}}

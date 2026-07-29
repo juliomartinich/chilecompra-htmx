@@ -1,0 +1,71 @@
+{{define "index.html"}}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}}</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">Go + HTMX</p>
+      <h1>Explorador de licitaciones ChileCompra</h1>
+      <p>Consulta licitaciones por código, fecha, estado u organismo sin recargar la página.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <form
+        class="search-form"
+        hx-get="/licitaciones"
+        hx-target="#results"
+        hx-swap="innerHTML"
+        hx-indicator="#loading">
+
+        <label>
+          Código de licitación
+          <input name="codigo" placeholder="Ej.: 869591-8-LP26">
+        </label>
+
+        <label>
+          Fecha API (ddmmaaaa)
+          <input name="fecha" inputmode="numeric" maxlength="8" placeholder="28072026">
+        </label>
+
+        <label>
+          Estado
+          <select name="estado">
+            <option value="">Todos / sin filtro</option>
+            <option value="activas">Activas</option>
+            <option value="publicada">Publicada</option>
+            <option value="cerrada">Cerrada</option>
+            <option value="desierta">Desierta</option>
+            <option value="adjudicada">Adjudicada</option>
+            <option value="revocada">Revocada</option>
+            <option value="suspendida">Suspendida</option>
+          </select>
+        </label>
+
+        <label>
+          Código de organismo
+          <input name="organismo" inputmode="numeric" placeholder="Opcional">
+        </label>
+
+        <div class="actions">
+          <button type="submit">Buscar licitaciones</button>
+          <span id="loading" class="htmx-indicator">Consultando…</span>
+        </div>
+      </form>
+    </section>
+
+    <section id="results" aria-live="polite">
+      <div class="empty-state">Ingresa un criterio para comenzar.</div>
+    </section>
+  </main>
+</body>
+</html>
+{{end}}
